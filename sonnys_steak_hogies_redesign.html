@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sonny's Famous Steak Hogies – Hollywood, FL</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0;}
+  :root{
+    --red:#C0392B;--yellow:#F4C430;--cream:#FDF6E3;
+    --dark:#1a1208;--gray:#5a4e3c;--border:rgba(0,0,0,0.1);
+  }
+  body{font-family:'Barlow',sans-serif;background:var(--cream);color:var(--dark);}
+  .wrap{max-width:900px;margin:0 auto;}
+
+  /* HERO */
+  .hero{background:var(--red);padding:3rem 2rem 2.5rem;text-align:center;position:relative;overflow:hidden;}
+  .hero::before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(45deg,transparent,transparent 10px,rgba(0,0,0,0.04) 10px,rgba(0,0,0,0.04) 20px);}
+  .hero-badge{display:inline-block;background:var(--yellow);color:var(--dark);font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:12px;letter-spacing:2px;text-transform:uppercase;padding:4px 16px;border-radius:2px;margin-bottom:1rem;position:relative;}
+  .hero h1{font-family:'Bebas Neue',sans-serif;font-size:64px;color:#fff;line-height:1;position:relative;letter-spacing:1px;}
+  .hero h1 span{color:var(--yellow);}
+  .hero-sub{color:rgba(255,255,255,0.8);font-size:14px;margin-top:8px;font-weight:500;letter-spacing:1px;position:relative;}
+  .hero-div{display:flex;align-items:center;gap:10px;justify-content:center;margin:1.4rem 0;position:relative;}
+  .hero-div::before,.hero-div::after{content:'';height:1px;width:80px;background:rgba(255,255,255,0.3);}
+  .hero-div span{color:var(--yellow);}
+  .hero-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;position:relative;}
+  .btn-primary{background:var(--yellow);color:var(--dark);font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:15px;letter-spacing:1px;text-transform:uppercase;padding:12px 26px;border-radius:3px;text-decoration:none;}
+  .btn-outline{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,0.5);font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:15px;letter-spacing:1px;text-transform:uppercase;padding:11px 26px;border-radius:3px;text-decoration:none;}
+
+  /* INFO BAR */
+  .infobar{background:var(--dark);display:flex;justify-content:center;flex-wrap:wrap;}
+  .info-item{display:flex;align-items:center;gap:8px;padding:11px 20px;color:rgba(255,255,255,0.85);font-size:13px;font-weight:500;border-right:1px solid rgba(255,255,255,0.08);}
+  .info-item:last-child{border-right:none;}
+  .info-item .icon{color:var(--yellow);font-size:16px;}
+
+  /* TV BAR */
+  .tv-bar{background:#111;padding:13px 2rem;display:flex;align-items:center;gap:16px;flex-wrap:wrap;}
+  .tv-label{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:11px;letter-spacing:2px;color:var(--yellow);text-transform:uppercase;white-space:nowrap;}
+  .tv-items{display:flex;gap:8px;flex-wrap:wrap;}
+  .tv-chip{background:rgba(255,255,255,0.07);color:rgba(255,255,255,0.75);font-size:11px;font-weight:500;padding:4px 10px;border-radius:2px;white-space:nowrap;}
+
+  /* SECTION */
+  .section{padding:2.5rem 2rem;}
+  .sec-title{font-family:'Bebas Neue',sans-serif;font-size:36px;color:var(--red);letter-spacing:1px;margin-bottom:4px;}
+  .sec-rule{display:flex;align-items:center;gap:8px;margin-bottom:1.8rem;}
+  .sec-rule::after{content:'';flex:1;height:2px;background:repeating-linear-gradient(90deg,var(--red) 0,var(--red) 6px,transparent 6px,transparent 12px);opacity:0.2;}
+
+  /* STORY */
+  .story-quote{border-left:3px solid var(--yellow);padding-left:16px;font-size:16px;font-style:italic;color:var(--dark);margin-bottom:1.2rem;}
+  .story-text{font-size:15px;line-height:1.8;color:var(--gray);margin-bottom:.8rem;}
+  .story-text strong{color:var(--dark);}
+
+  /* FEATURED */
+  .featured-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+  @media(max-width:600px){.featured-grid{grid-template-columns:1fr;}}
+  .dish-card{background:#fff;border:1px solid var(--border);border-radius:8px;overflow:hidden;}
+  .dish-img{width:100%;height:200px;object-fit:cover;display:block;}
+  .dish-body{padding:14px 16px;}
+  .dish-badge{display:inline-block;background:var(--red);color:#fff;font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;padding:3px 9px;border-radius:2px;margin-bottom:7px;}
+  .dish-name{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:20px;color:var(--dark);line-height:1.1;margin-bottom:5px;}
+  .dish-desc{font-size:13px;color:var(--gray);line-height:1.6;}
+  .dish-footer{display:flex;align-items:center;justify-content:space-between;margin-top:10px;padding-top:10px;border-top:1px dashed var(--border);}
+  .dish-price{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:19px;color:var(--red);}
+  .dish-tag{font-size:11px;color:var(--gray);}
+
+  /* MENU */
+  .menu-cat{margin-bottom:2.2rem;}
+  .cat-header{display:flex;align-items:center;gap:10px;background:var(--dark);padding:9px 16px;border-radius:4px;margin-bottom:12px;}
+  .cat-icon{color:var(--yellow);font-size:18px;}
+  .cat-name{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:18px;color:#fff;letter-spacing:1px;text-transform:uppercase;}
+  .menu-item{display:flex;justify-content:space-between;align-items:baseline;padding:9px 0;border-bottom:1px dashed rgba(0,0,0,0.1);}
+  .menu-item:last-child{border-bottom:none;}
+  .item-name{font-size:14px;font-weight:500;color:var(--dark);}
+  .item-sub{font-size:12px;color:var(--gray);margin-top:2px;}
+  .item-price{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:17px;color:var(--red);white-space:nowrap;margin-left:14px;}
+  .menu-note{font-size:11px;color:var(--gray);margin-top:8px;font-style:italic;}
+
+  /* DRINKS */
+  .drinks-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;}
+  .drink-chip{display:flex;justify-content:space-between;align-items:center;background:#fff;border:1px solid var(--border);border-radius:4px;padding:7px 12px;font-size:13px;}
+  .drink-chip .dn{font-weight:500;color:var(--dark);}
+  .drink-chip .dp{color:var(--red);font-weight:700;font-family:'Barlow Condensed',sans-serif;font-size:14px;}
+
+  /* HOURS */
+  .hours-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;}
+  @media(max-width:480px){.hours-grid{grid-template-columns:1fr;}}
+  .h-row{display:flex;justify-content:space-between;align-items:center;background:#fff;border:1px solid var(--border);border-radius:4px;padding:9px 14px;font-size:13px;}
+  .h-row.today{border-color:var(--red);}
+  .h-row .day{font-weight:600;color:var(--dark);}
+  .h-row.today .day{color:var(--red);}
+  .h-row .time{color:var(--gray);}
+  .h-row.today .time{color:var(--red);font-weight:600;}
+  .today-badge{background:var(--red);color:#fff;font-size:9px;font-weight:700;letter-spacing:1px;padding:2px 6px;border-radius:2px;text-transform:uppercase;margin-left:5px;}
+  .closed-note{font-size:11px;color:var(--gray);margin-top:8px;font-style:italic;}
+
+  /* CONTACT */
+  .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+  @media(max-width:480px){.contact-grid{grid-template-columns:1fr;}}
+  .c-card{background:#fff;border:1px solid var(--border);border-radius:8px;padding:16px 18px;}
+  .c-icon{font-size:22px;color:var(--red);margin-bottom:6px;}
+  .c-label{font-size:10px;color:var(--gray);font-weight:700;letter-spacing:1px;text-transform:uppercase;margin-bottom:3px;}
+  .c-val{font-size:14px;font-weight:600;color:var(--dark);}
+  .c-val a{color:var(--red);text-decoration:none;}
+
+  .sep{background:rgba(0,0,0,0.06);height:1px;margin:0 2rem;}
+
+  /* FOOTER */
+  .footer{background:var(--dark);text-align:center;padding:2rem;color:rgba(255,255,255,0.5);font-size:13px;line-height:1.8;}
+  .footer strong{color:var(--yellow);}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-badge">★ Hollywood, Florida · Since 1958 ★</div>
+    <h1>Sonny's Famous<br><span>Steak Hogies</span></h1>
+    <p class="hero-sub">Home of the Original Steak Hogie · Fresh-baked bread daily · Since 1958</p>
+    <div class="hero-div"><span>✦</span></div>
+    <div class="hero-btns">
+      <a href="tel:+19549890561" class="btn-primary">📞 Call to Order</a>
+      <a href="https://order.online/store/sonny's-famous-steak-hogies-hollywood-26185653/" target="_blank" class="btn-outline">🛵 Order Delivery</a>
+    </div>
+  </div>
+
+  <!-- INFO BAR -->
+  <div class="infobar">
+    <div class="info-item"><span class="icon">🕐</span> Mon–Thu 11:30–20:00 &nbsp;·&nbsp; Fri–Sat 11:30–21:00 &nbsp;·&nbsp; Sun 11:30–17:00</div>
+    <div class="info-item"><span class="icon">📞</span> (954) 989-0561</div>
+  </div>
+
+  <!-- TV BAR -->
+  <div class="tv-bar">
+    <span class="tv-label">⭐ As seen on</span>
+    <div class="tv-items">
+      <span class="tv-chip">📺 Food Network – Diners, Drive-Ins &amp; Dives (2009 &amp; 2021)</span>
+      <span class="tv-chip">📺 PBS – Check Please! South Florida</span>
+      <span class="tv-chip">📺 WPLG Local 10</span>
+    </div>
+  </div>
+
+  <!-- STORY -->
+  <div class="section">
+    <div class="sec-title">Our Story</div>
+    <div class="sec-rule"><span style="font-size:18px;color:var(--red);opacity:.5;">✦</span></div>
+    <div class="story-quote">"With pride we make and bake our hogie rolls the old fashion way."</div>
+    <p class="story-text">Sonny's has been serving generations at the <strong>same location for over 64 years</strong>. Originally a baker in Philadelphia, "Sonny" Sam Nigro migrated to Florida and opened "Sonny's Sandwich Shop" in <strong>1958</strong>. Though many years have passed, our quality and traditions have remained the same.</p>
+    <p class="story-text">We bake our bread <strong>daily from scratch</strong>, make our own sauce, slice <strong>boneless rib eye steak</strong> for our steak hogies, craft meatballs from our own recipe, and serve salads with homemade dressings. Our garlic rolls are legendary.</p>
+  </div>
+
+  <div class="sep"></div>
+
+  <!-- FEATURED DISHES -->
+  <div class="section">
+    <div class="sec-title">Platos Estrella</div>
+    <div class="sec-rule"><span style="font-size:20px;">🥩</span></div>
+    <div class="featured-grid">
+
+      <div class="dish-card">
+        <img class="dish-img" src="https://sonnysfamoussteakhogies.com/wp-content/uploads/2025/03/454448577_10226361527966372_2113990722067662144_n.jpg" alt="The Original Steak Hogie">
+        <div class="dish-body">
+          <div class="dish-badge">⭐ Best Seller</div>
+          <div class="dish-name">The Original Steak Hogie</div>
+          <div class="dish-desc">Boneless rib eye sliced fresh, grilled with onions and sauce on our house-baked roll. The sandwich that started it all in 1958.</div>
+          <div class="dish-footer">
+            <span class="dish-price">from $9.50</span>
+            <span class="dish-tag">Since 1958</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="dish-card">
+        <img class="dish-img" src="https://sonnysfamoussteakhogies.com/wp-content/uploads/2025/03/337673079_170789642446621_1429396867890164047_n.jpg" alt="Meatball Hogie">
+        <div class="dish-body">
+          <div class="dish-badge">🔥 Fan Favorite</div>
+          <div class="dish-name">Meatball Hogie</div>
+          <div class="dish-desc">House-made meatballs smothered in homemade marinara sauce on our fresh-baked roll. Available with mozzarella or green peppers.</div>
+          <div class="dish-footer">
+            <span class="dish-price">from $9.05</span>
+            <span class="dish-tag">Made in-house</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="dish-card">
+        <img class="dish-img" src="https://sonnysfamoussteakhogies.com/wp-content/uploads/2025/03/474565635_3692660017698896_5882036860302577125_n.jpg" alt="Mozzarella Garlic Rolls">
+        <div class="dish-body">
+          <div class="dish-badge">💛 To Die For</div>
+          <div class="dish-name">Mozzarella Garlic Rolls</div>
+          <div class="dish-desc">Our legendary house-baked garlic rolls topped with melted mozzarella. Customers say they're "to die for" — and we agree.</div>
+          <div class="dish-footer">
+            <span class="dish-price">$5.05</span>
+            <span class="dish-tag">Baked daily</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="dish-card">
+        <img class="dish-img" src="https://sonnysfamoussteakhogies.com/wp-content/uploads/2025/03/297773949_10221348889097284_9082236800771361615_n.jpg" alt="Italian Mixed Cold Hogie">
+        <div class="dish-body">
+          <div class="dish-badge">🥗 Classic</div>
+          <div class="dish-name">Italian Mixed Cold Hogie</div>
+          <div class="dish-desc">Capicola, salami, and provolone on our fresh-baked roll. A deli classic done the Sonny's way — just like in Philadelphia.</div>
+          <div class="dish-footer">
+            <span class="dish-price">from $9.05</span>
+            <span class="dish-tag">Cold deli style</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="sep"></div>
+
+  <!-- FULL MENU -->
+  <div class="section">
+    <div class="sec-title">Full Menu</div>
+    <div class="sec-rule"><span style="font-size:20px;">📋</span></div>
+
+    <div class="menu-cat">
+      <div class="cat-header"><span class="cat-icon">🥩</span><span class="cat-name">Steak Hogies</span></div>
+      <div class="menu-item"><div><div class="item-name">#50 – Steak Hogie with Sauce &amp; Fried Onions</div></div></div>
+      <div class="menu-item"><div><div class="item-name">#95 – Steak Hogie, Plain with Sauce</div></div></div>
+      <div class="menu-item"><div><div class="item-name">#90 – Steak Hogie, Plain with Fried Onions</div></div></div>
+      <div class="menu-item"><div><div class="item-name">#9 – Steak Hogie, Plain (just meat)</div></div></div>
+      <p class="menu-note">Can add: Green Peppers · Mozzarella · Mushrooms · Provolone · Cheddar Sauce · American Cheese</p>
+    </div>
+
+    <div class="menu-cat">
+      <div class="cat-header"><span class="cat-icon">🔥</span><span class="cat-name">Hot Hogies</span></div>
+      <div class="menu-item"><div><div class="item-name">Meatball Hogie</div><div class="item-sub">Two meatballs and sauce · with Mozzarella · with Green Peppers · with Both</div></div></div>
+      <div class="menu-item"><div><div class="item-name">Chicken Breast Cutlet</div><div class="item-sub">Lettuce, tomato, mayo</div></div></div>
+      <div class="menu-item"><div><div class="item-name">Chicken Breast Parmesan</div><div class="item-sub">Sauce, grated cheese, mozzarella</div></div></div>
+      <div class="menu-item"><div><div class="item-name">Hot Ham</div><div class="item-sub">Lettuce, tomato, grilled onions, pickle</div></div></div>
+      <div class="menu-item"><div><div class="item-name">Hot Ham &amp; Provolone</div><div class="item-sub">Lettuce, tomato, grilled onions, pickle</div></div></div>
+      <div class="menu-item"><div><div class="item-name">Hamburger Hogie</div><div class="item-sub">Lettuce, tomato, grilled onions, pickle</div></div></div>
+      <div class="menu-item"><div><div class="item-name">Cheeseburger Hogie</div><div class="item-sub">Lettuce, tomato, grilled onions, pickle</div></div></div>
+    </div>
+
+    <div class="menu-cat">
+      <div class="cat-header"><span class="cat-icon">🥪</span><span class="cat-name">Cold Hogies</span></div>
+      <div class="menu-item"><div><div class="item-name">Ham · Ham &amp; American · Ham &amp; Provolone</div></div></div>
+      <div class="menu-item"><div><div class="item-name">Sonny's Mixed</div><div class="item-sub">Ham, salami, American cheese</div></div></div>
+      <div class="menu-item"><div><div class="item-name">Italian Mixed</div><div class="item-sub">Capicola, salami, provolone</div></div></div>
+      <div class="menu-item"><div><div class="item-name">Turkey Mixed</div><div class="item-sub">Turkey, ham, American cheese</div></div></div>
+      <div class="menu-item"><div><div class="item-name">Tuna · Tuna &amp; American · Tuna &amp; Provolone</div></div></div>
+      <div class="menu-item"><div><div class="item-name">Turkey · Turkey &amp; American · Turkey &amp; Provolone</div></div></div>
+    </div>
+
+    <div class="menu-cat">
+      <div class="cat-header"><span class="cat-icon">🧄</span><span class="cat-name">Garlic Rolls</span></div>
+      <div class="menu-item"><div><div class="item-name">Garlic Rolls</div></div><div class="item-price">$4.65</div></div>
+      <div class="menu-item"><div><div class="item-name">Mozzarella Garlic Rolls</div></div><div class="item-price">$5.05</div></div>
+    </div>
+
+    <div class="menu-cat">
+      <div class="cat-header"><span class="cat-icon">🍕</span><span class="cat-name">Pizza (12")</span></div>
+      <div class="menu-item"><div><div class="item-name">Tomato &amp; Cheese</div></div></div>
+      <div class="menu-item"><div><div class="item-name">5 Item Jackpot!</div><div class="item-sub">Choose from: Pepperoni, Sausage, Extra Mozzarella, Provolone, Mushrooms, Meatball, Onions, Green Peppers, Garlic</div></div></div>
+    </div>
+
+    <div class="menu-cat">
+      <div class="cat-header"><span class="cat-icon">🥗</span><span class="cat-name">Salads &amp; Pasta</span></div>
+      <div class="menu-item"><div><div class="item-name">Garden Salad</div><div class="item-sub">Lettuce, tomato — French or Italian dressing. Try with Gorgonzola!</div></div></div>
+      <div class="menu-item"><div><div class="item-name">Jumbo Salad Platters</div><div class="item-sub">Ham · Tuna · Italian · Chicken · Turkey</div></div></div>
+      <div class="menu-item"><div><div class="item-name">Spaghetti or Ziti with Tomato Sauce</div><div class="item-sub">Includes salad &amp; garlic roll</div></div></div>
+      <div class="menu-item"><div><div class="item-name">Spaghetti or Ziti with Meatball</div><div class="item-sub">Includes salad &amp; garlic roll</div></div></div>
+    </div>
+
+    <div class="menu-cat">
+      <div class="cat-header"><span class="cat-icon">🥤</span><span class="cat-name">Drinks</span></div>
+      <div class="drinks-grid">
+        <div class="drink-chip"><span class="dn">Coca-Cola</span><span class="dp">$2.95</span></div>
+        <div class="drink-chip"><span class="dn">Diet Coke</span><span class="dp">$2.95</span></div>
+        <div class="drink-chip"><span class="dn">Sprite</span><span class="dp">$2.95</span></div>
+        <div class="drink-chip"><span class="dn">Root Beer</span><span class="dp">$2.95</span></div>
+        <div class="drink-chip"><span class="dn">Pink Lemonade</span><span class="dp">$2.95</span></div>
+        <div class="drink-chip"><span class="dn">Iced Tea</span><span class="dp">$2.95</span></div>
+        <div class="drink-chip"><span class="dn">Coffee</span><span class="dp">$2.95</span></div>
+        <div class="drink-chip"><span class="dn">Seltzer</span><span class="dp">$4.85</span></div>
+        <div class="drink-chip"><span class="dn">Budweiser</span><span class="dp">$4.85</span></div>
+        <div class="drink-chip"><span class="dn">Michelob Ultra</span><span class="dp">$4.85</span></div>
+        <div class="drink-chip"><span class="dn">Wine</span><span class="dp">$5.50</span></div>
+      </div>
+      <p class="menu-note">* Sodas include 1 free refill</p>
+    </div>
+  </div>
+
+  <div class="sep"></div>
+
+  <!-- HOURS -->
+  <div class="section">
+    <div class="sec-title">Hours</div>
+    <div class="sec-rule"><span style="font-size:20px;">🕐</span></div>
+    <div class="hours-grid">
+      <div class="h-row"><span class="day">Monday</span><span class="time">11:30 AM – 8:00 PM</span></div>
+      <div class="h-row"><span class="day">Friday</span><span class="time">11:30 AM – 9:00 PM</span></div>
+      <div class="h-row"><span class="day">Tuesday</span><span class="time">11:30 AM – 8:00 PM</span></div>
+      <div class="h-row today"><span class="day">Saturday <span class="today-badge">Today</span></span><span class="time">11:30 AM – 9:00 PM</span></div>
+      <div class="h-row"><span class="day">Wednesday</span><span class="time">11:30 AM – 8:00 PM</span></div>
+      <div class="h-row"><span class="day">Sunday</span><span class="time">11:30 AM – 5:00 PM</span></div>
+      <div class="h-row"><span class="day">Thursday</span><span class="time">11:30 AM – 8:00 PM</span></div>
+    </div>
+    <p class="closed-note">Closed on: New Year's Day · Easter · Memorial Day · Independence Day · Labor Day · Thanksgiving · Christmas</p>
+  </div>
+
+  <div class="sep"></div>
+
+  <!-- CONTACT -->
+  <div class="section">
+    <div class="sec-title">Find Us</div>
+    <div class="sec-rule"><span style="font-size:20px;">📍</span></div>
+    <div class="contact-grid">
+      <div class="c-card">
+        <div class="c-icon">📍</div>
+        <div class="c-label">Address</div>
+        <div class="c-val">1857 N 66th Ave<br>Hollywood, FL 33024</div>
+      </div>
+      <div class="c-card">
+        <div class="c-icon">📞</div>
+        <div class="c-label">Phone</div>
+        <div class="c-val"><a href="tel:+19549890561">(954) 989-0561</a></div>
+      </div>
+      <div class="c-card">
+        <div class="c-icon">✉️</div>
+        <div class="c-label">Email</div>
+        <div class="c-val"><a href="mailto:famoussteaks58@yahoo.com">famoussteaks58@yahoo.com</a></div>
+      </div>
+      <div class="c-card">
+        <div class="c-icon">🚗</div>
+        <div class="c-label">Parking</div>
+        <div class="c-val">Free on-site parking directly in front of the restaurant</div>
+      </div>
+      <div class="c-card">
+        <div class="c-icon">💳</div>
+        <div class="c-label">Payment</div>
+        <div class="c-val">All major credit cards accepted</div>
+      </div>
+      <div class="c-card">
+        <div class="c-icon">🍽️</div>
+        <div class="c-label">Catering</div>
+        <div class="c-val">Off-premises &amp; on-location catering available.<br><a href="mailto:famoussteaks58@yahoo.com">Email us for info</a></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <strong>Sonny's Famous Steak Hogies</strong> · Hollywood, FL · Since 1958<br>
+    1857 N 66th Ave · (954) 989-0561 · famoussteaks58@yahoo.com<br>
+    <span style="font-size:11px;opacity:.6;">Website design proposal — not affiliated with mymenuweb.com</span>
+  </div>
+
+</div>
+</body>
+</html>
